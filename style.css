@@ -134,6 +134,7 @@ section{
     align-items: center;
     grid-template-columns: repeat(3,60px);
     grid-template-rows: repeat(3,60px);
+    gap:0.5rem;
 }
 .up{
     grid-column: 2;
@@ -151,6 +152,13 @@ section{
     grid-column: 3;
     grid-row: 2;
 }
+.pause{
+    grid-column: 2;
+    grid-row: 2;
+    border-radius: 50%;
+    display: none;
+    font-size: 0.7rem;
+}
 
 @media(max-width:600px){
     .space{
@@ -159,8 +167,8 @@ section{
     .info h3{
         font-size: 0.8rem;
     }
-    section{
-        padding: var(--space-2xl);
+    .pause{
+        display: block;
     }
     
 }

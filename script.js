@@ -13,6 +13,7 @@ const leftBtn = document.querySelector(".left");
 const rightBtn = document.querySelector(".right");
 const upBtn = document.querySelector(".up");
 const downBtn = document.querySelector(".down");
+const pauseBtn = document.querySelector(".pause");
 
 
 const blockHeight = 30;
@@ -189,6 +190,19 @@ addEventListener("keydown",(event)=>{
     }
 });
 
+function togglePause(){
+    if(modal.style.display==="none"){
+        if(ispaused===false){
+            stopTimers();
+            ispaused=true;
+        }else{
+            startGameLoop();
+            startClock();
+            ispaused=false;
+        }
+    }
+}
+
 leftBtn.addEventListener("click",()=>{
     changeDirection("left");
 });
@@ -205,3 +219,6 @@ downBtn.addEventListener("click",()=>{
     changeDirection("down");
 });
 
+pauseBtn.addEventListener("click",()=>{
+    togglePause();
+});
