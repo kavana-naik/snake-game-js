@@ -116,7 +116,7 @@ function startClock(){
         }else{
             sec+=1;
         }
-        time=`${min}:${sec}`;
+        time=`${String(min).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
         timeElement.innerText=time;
     },1000);
 }
