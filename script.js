@@ -9,12 +9,18 @@ const highScoreElement=document.querySelector("#high-score");
 const scoreElement=document.querySelector("#score");
 const timeElement=document.querySelector("#time");
 
+const leftBtn = document.querySelector(".left");
+const rightBtn = document.querySelector(".right");
+const upBtn = document.querySelector(".up");
+const downBtn = document.querySelector(".down");
+
+
 const blockHeight = 30;
 const blockWidth = 30;
 
 let highScore=localStorage.getItem("highscore")||0;
 let score=0;
-let time='00-00';
+let time='00:00';
 
 highScoreElement.innerText=highScore;
 timeElement.innerText=time;
@@ -102,14 +108,14 @@ function startGameLoop(){
 
 function startClock(){
     timerIntervalId = setInterval(()=>{
-        let [min,sec] = time.split("-").map(Number);
+        let [min,sec] = time.split(":").map(Number);
         if(sec==59){
             min+=1;
             sec=0;
         }else{
             sec+=1;
         }
-        time=`${min}-${sec}`;
+        time=`${min}:${sec}`;
         timeElement.innerText=time;
     },1000);
 }
@@ -134,7 +140,7 @@ function restartGame(){
         blocks[`${segment.x}-${segment.y}`].classList.remove("fill");
     });  
     score =0;
-    time ='00-00';
+    time ='00:00';
 
     ispaused=false;
 
@@ -150,16 +156,22 @@ function restartGame(){
     startClock();
 }
 
+function changeDirection(newDirection){
+    if(ispaused===false){
+        direction = newDirection;
+    }
+}
+
 addEventListener("keydown",(event)=>{
     if(ispaused===false){
         if(event.key=="ArrowUp"){
-            direction="up";
+            changeDirection("up");
         }else if(event.key=="ArrowRight"){
-            direction="right";
+            changeDirection("right");
         }else if(event.key=="ArrowDown"){
-            direction="down";
+            changeDirection("down");
         }else if(event.key=="ArrowLeft"){
-            direction="left";
+            changeDirection("left");
         }
     }
     if(event.key==" "){
@@ -175,5 +187,21 @@ addEventListener("keydown",(event)=>{
             }
         }
     }
+});
+
+leftBtn.addEventListener("click",()=>{
+    changeDirection("left");
+});
+
+rightBtn.addEventListener("click",()=>{
+    changeDirection("right");
+});
+
+upBtn.addEventListener("click",()=>{
+    changeDirection("up");
+});
+
+downBtn.addEventListener("click",()=>{
+    changeDirection("down");
 });
 
